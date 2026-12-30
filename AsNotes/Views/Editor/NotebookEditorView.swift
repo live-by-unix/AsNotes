@@ -269,7 +269,7 @@ struct NotebookEditorView: View {
             let ext = url.pathExtension.isEmpty ? "png" : url.pathExtension
             let name = FileStorage.uniqueFileName(prefix: "img", ext: ext)
             _ = try dependencies.fileStorage.save(data, named: name, in: notebook.id)
-            page.imageFileNames.append(name)
+            page.imageFileNames = page.imageFileNames + [name]
             page.modifiedAt = Date()
             try? context.save()
         } catch {
@@ -286,7 +286,7 @@ struct NotebookEditorView: View {
             let name = FileStorage.uniqueFileName(prefix: "img", ext: ext)
             _ = try dependencies.fileStorage.save(data, named: name, in: notebook.id)
             await MainActor.run {
-                page.imageFileNames.append(name)
+                page.imageFileNames = page.imageFileNames + [name]
                 page.modifiedAt = Date()
                 try? context.save()
             }

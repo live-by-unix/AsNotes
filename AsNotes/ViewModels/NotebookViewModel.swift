@@ -63,10 +63,12 @@ final class NotebookViewModel: ObservableObject {
 
     func addPage(after index: Int, templateID: String, context: ModelContext) {
         guard let notebook else { return }
+        let existing = notebook.orderedPages
         let newPage = Page(index: index + 1, notebook: notebook, templateID: templateID)
         context.insert(newPage)
-        // Reindex following pages.
-        for page in notebook.orderedPages where page.index > index {
+        // Reindex following pages (snapshot taken before insert so the new
+        // page is not included in the relationship yet).
+        for page in existing where page.index > index {
             page.index += 1
         }
         notebook.modifiedAt = Date()
@@ -76,6 +78,7 @@ final class NotebookViewModel: ObservableObject {
 
     func duplicatePage(_ page: Page, context: ModelContext) {
         guard let notebook else { return }
+        let existing = notebook.orderedPages
         let copy = Page(index: page.index + 1, notebook: notebook, templateID: page.templateID)
         copy.drawingData = page.drawingData
         copy.richTextData = page.richTextData
@@ -83,7 +86,7 @@ final class NotebookViewModel: ObservableObject {
         copy.pdfFileName = page.pdfFileName
         copy.pdfPageIndex = page.pdfPageIndex
         context.insert(copy)
-        for p in notebook.orderedPages where p.index > page.index {
+        for p in existing where p.index > page.index {
             p.index += 1
         }
         notebook.modifiedAt = Date()

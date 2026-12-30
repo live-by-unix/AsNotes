@@ -16,7 +16,8 @@ final class Page {
     var richTextData: Data? = nil
 
     /// JSON-encoded array of image file names stored in the attachments directory.
-    var imageFileNames: [String] = []
+    /// Stored as Data because SwiftData does not persist [String] attributes reliably.
+    var imageFileNamesData: Data = Data()
 
     /// Source PDF file name in attachments, nil for regular pages.
     var pdfFileName: String? = nil
@@ -41,5 +42,8 @@ final class Page {
         self.templateID = templateID
     }
 
-    var imageFileNamesList: [String] { imageFileNames }
+    var imageFileNames: [String] {
+        get { (try? JSONDecoder().decode([String].self, from: imageFileNamesData)) ?? [] }
+        set { imageFileNamesData = (try? JSONEncoder().encode(newValue)) ?? Data() }
+    }
 }
