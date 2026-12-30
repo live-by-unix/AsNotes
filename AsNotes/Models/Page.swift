@@ -32,7 +32,7 @@ final class Page {
     var createdAt: Date = Date()
     var modifiedAt: Date = Date()
 
-    @Relationship(inverse: \Notebook.pages)
+    @Relationship
     var notebook: Notebook? = nil
 
     init(index: Int, notebook: Notebook? = nil, templateID: String = PaperTemplate.blank.id) {

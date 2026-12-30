@@ -13,10 +13,10 @@ final class Folder {
     @Relationship(deleteRule: .cascade, inverse: \Folder.parentFolder)
     var subfolders: [Folder]? = []
 
-    @Relationship(deleteRule: .nullify, inverse: \Folder.subfolders)
+    @Relationship(deleteRule: .nullify)
     var parentFolder: Folder? = nil
 
-    @Relationship(deleteRule: .nullify, inverse: \Notebook.folder)
+    @Relationship(deleteRule: .nullify)
     var notebooks: [Notebook]? = []
 
     init(name: String, parent: Folder? = nil) {

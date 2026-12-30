@@ -37,7 +37,7 @@ final class Notebook {
     @Relationship(deleteRule: .nullify, inverse: \Folder.notebooks)
     var folder: Folder? = nil
 
-    @Relationship(deleteRule: .cascade, inverse: \AudioRecording.notebook)
+    @Relationship(deleteRule: .cascade)
     var recordings: [AudioRecording]? = []
 
     var kind: NotebookKind {

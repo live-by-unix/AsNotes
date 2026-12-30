@@ -10,7 +10,7 @@ final class AudioRecording {
     var createdAt: Date = Date()
     var pageIndex: Int = -1
 
-    @Relationship(inverse: \Notebook.recordings)
+    @Relationship
     var notebook: Notebook? = nil
 
     init(fileName: String, duration: Double, notebook: Notebook? = nil, pageIndex: Int = -1) {
