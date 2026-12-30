@@ -39,7 +39,7 @@ enum ShapeRenderer {
                 altitude: .pi / 2
             ))
         }
-        guard let path = PKStrokePath(controlPoints: strokePoints, creationDate: Date()) else { return nil }
+        let path = PKStrokePath(controlPoints: strokePoints, creationDate: Date())
         let ink = PKInk(.pen, color: color)
         let stroke = PKStroke(ink: ink, path: path)
         return PKDrawing(strokes: [stroke])
