@@ -10,11 +10,12 @@ final class AppDependencies: ObservableObject {
     let syncManager: SyncManager
     let searchService: SearchService
 
+    @MainActor
     init() {
         let storage = FileStorage()
         self.fileStorage = storage
         self.audioService = AudioService(storage: storage)
-        self.ocrService = HandwritingOCRService(storage: storage)
+        self.ocrService = HandwritingOCRService()
         self.exportService = ExportService(storage: storage)
         self.syncManager = SyncManager()
         self.searchService = SearchService(storage: storage)
