@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-green)]()
 [![Swift](https://img.shields.io/badge/made%20with-Swift%20%2B%20SwiftUI-orange)]()
 
-🌐 **Website & live demo:** https://live-by-unix.github.io/asnotes/
+🌐 **Website & live demo:** https://live-by-unix.github.io/AsNotes/
 
 ## Features
 
