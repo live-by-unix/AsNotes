@@ -8,6 +8,7 @@ struct NotebookBrowserView: View {
     var onMoveNotebook: (Notebook) -> Void
 
     @Environment(\.modelContext) private var context
+    @EnvironmentObject private var dependencies: AppDependencies
 
     @Query(sort: \Folder.name) private var allFolders: [Folder]
 
@@ -25,7 +26,18 @@ struct NotebookBrowserView: View {
     private var filtered: [Notebook] {
         let query = viewModel.searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !query.isEmpty else { return notebooks }
-        return notebooks.filter { $0.title.localizedCaseInsensitiveContains(query) }
+        // Search across titles, typed text, and handwriting OCR.
+        let results = dependencies.searchService.search(query, context: context)
+        let ids = results.compactMap { $0.notebookID }
+        // Search spans all notebooks, not just the current folder.
+        let all = viewModel.allNotebooks(in: context)
+        let byID = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
+        var seen = Set<UUID>()
+        return ids.compactMap { id in
+            guard !seen.contains(id) else { return nil }
+            seen.insert(id)
+            return byID[id]
+        }
     }
 
     var body: some View {

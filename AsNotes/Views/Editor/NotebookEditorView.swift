@@ -53,9 +53,17 @@ struct NotebookEditorView: View {
             if let notebook { viewModel.attach(notebook) }
         }
         .onDisappear {
-            // Flush any pending drawing persist.
+            // Flush any pending drawing persist and refresh OCR for the last page.
             if let canvas = canvasRegistry.activeCanvas, let page = currentPage {
                 viewModel.persistDrawing(canvas.drawing, to: page, context: context)
+            }
+            if let page = currentPage, let notebook {
+                reindexOCR(page: page, notebook: notebook)
+            }
+        }
+        .onChange(of: selectedPageIndex) { _, _ in
+            if let page = currentPage, let notebook {
+                reindexOCR(page: page, notebook: notebook)
             }
         }
         .sheet(isPresented: $showToolSettings) {
@@ -282,6 +290,23 @@ struct NotebookEditorView: View {
             }
         } catch {
             await MainActor.run { viewModel.errorMessage = error.localizedDescription }
+        }
+    }
+
+    // MARK: - OCR indexing
+
+    /// Renders the page and runs on-device OCR, caching text on the page model.
+    private func reindexOCR(page: Page, notebook: Notebook) {
+        let image = dependencies.exportService.image(for: page, notebook: notebook, scale: 1)
+        let pageID = page.id
+        dependencies.ocrService.recognizeText(in: image) { text in
+            Task { @MainActor in
+                let descriptor = FetchDescriptor<Page>(predicate: #Predicate { $0.id == pageID })
+                if let p = try? context.fetch(descriptor).first, p.ocrText != text {
+                    p.ocrText = text
+                    try? context.save()
+                }
+            }
         }
     }
 

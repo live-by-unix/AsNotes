@@ -52,6 +52,14 @@ struct LibraryView: View {
                 .navigationTitle(viewModel.selectedFolder?.name ?? "All Notes")
                 .toolbar { detailToolbar }
                 .searchable(text: $viewModel.searchText, prompt: "Search notebooks")
+                .searchSuggestions {
+                    ForEach(AppSettings.recentSearches, id: \.self) { term in
+                        Text(term).searchCompletion(term)
+                    }
+                }
+                .onSubmit(of: .search) {
+                    AppSettings.recordSearch(viewModel.searchText)
+                }
         }
         .sheet(isPresented: $showNewNotebookSheet) {
             NewNotebookSheet(viewModel: viewModel)
