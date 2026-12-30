@@ -1,6 +1,7 @@
 import SwiftUI
 import PencilKit
 import UIKit
+import PDFKit
 
 /// Registry so the toolbar can reach the active PKCanvasView's undo manager.
 @MainActor
@@ -59,7 +60,8 @@ struct CanvasPageView: View {
     @ViewBuilder
     private func background(in size: CGSize) -> some View {
         if let pdfName = page.pdfFileName,
-           let doc = dependencies.fileStorage.data(forFile: pdfName, in: notebook.id).flatMap({ PDFDocument(data: $0) }),
+           let pdfData = try? dependencies.fileStorage.data(forFile: pdfName, in: notebook.id),
+           let doc = PDFDocument(data: pdfData),
            page.pdfPageIndex < doc.pageCount,
            let pdfPage = doc.page(at: page.pdfPageIndex) {
             let image = PDFRenderer.image(for: pdfPage)

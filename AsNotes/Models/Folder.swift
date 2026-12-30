@@ -10,10 +10,10 @@ final class Folder {
     var createdAt: Date = Date()
     var modifiedAt: Date = Date()
 
-    @Relationship(deleteRule: .cascade, inverse: \Folder.subfolders)
+    @Relationship(deleteRule: .cascade, inverse: \Folder.parentFolder)
     var subfolders: [Folder]? = []
 
-    @Relationship(deleteRule: .nullify, inverse: \Folder.parentFolder)
+    @Relationship(deleteRule: .nullify, inverse: \Folder.subfolders)
     var parentFolder: Folder? = nil
 
     @Relationship(deleteRule: .nullify, inverse: \Notebook.folder)
