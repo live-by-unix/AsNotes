@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer || true
+
+      - name: Show toolchain
+        run: xcodebuild -version && swift --version
+
+      - name: Generate project (verify project.yml)
+        run: |
+          brew install xcodegen || true
+          xcodegen generate
+
+      - name: Build app (simulator)
+        run: |
+          xcodebuild -project AsNotes.xcodeproj -scheme AsNotes             -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M4)'             CODE_SIGNING_ALLOWED=NO build
+
+      - name: Run unit tests
+        run: |
+          xcodebuild test -project AsNotes.xcodeproj -scheme AsNotes             -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M4)'             -only-testing:AsNotesTests             CODE_SIGNING_ALLOWED=NO
+
+      - name: Run UI tests
+        run: |
+          xcodebuild test -project AsNotes.xcodeproj -scheme AsNotes             -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M4)'             -only-testing:AsNotesUITests             CODE_SIGNING_ALLOWED=NO
+
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate HTML/JS/CSS presence
+        run: |
+          test -f website/index.html
+          test -f website/css/style.css
+          test -f website/js/demo.js
+          test -f website/robots.txt
+          test -f website/sitemap.xml
+      - name: JS syntax check
+        run: node --check website/js/demo.js
+      - name: Basic HTML sanity
+        run: |
+          grep -q '<title>' website/index.html
+          grep -q 'og:title' website/index.html

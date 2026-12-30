@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# Generated project (regenerate with `xcodegen generate`)
+# AsNotes.xcodeproj is committed for convenience; uncomment to ignore:
+# AsNotes.xcodeproj/
+
+# SwiftPM
+.swiftpm/
+Package.resolved
+.build/
+
+# Signing — never commit
+*.mobileprovision
+*.p12
+*.cer
+*.certSigningRequest
+*.p8
+*.entitlements.backup
+
+# Local env
+.env
+*.local
+
+# Website deps (none, but just in case)
+node_modules/

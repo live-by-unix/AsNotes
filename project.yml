@@ -1,0 +1,132 @@
+name: AsNotes
+options:
+  bundleIdPrefix: com.livebyunix
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "2"
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+    INFOPLIST_KEY_UIRequiresFullScreen: NO
+    INFOPLIST_KEY_NSMicrophoneUsageDescription: "AsNotes uses the microphone to record audio notes synced to your handwriting."
+    INFOPLIST_KEY_NSCameraUsageDescription: "AsNotes uses the camera to insert photos into your notes."
+    INFOPLIST_KEY_CFBundleDisplayName: AsNotes
+    SWIFT_EMIT_LOC_STRINGS: YES
+
+configs:
+  Debug: debug
+  Release: release
+
+targets:
+  AsNotes:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: AsNotes
+        excludes:
+          - "Resources/Info.plist"
+    info:
+      path: AsNotes/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: AsNotes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations_iPad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSMicrophoneUsageDescription: "AsNotes uses the microphone to record audio notes synced to your handwriting."
+        NSPhotoLibraryUsageDescription: "AsNotes lets you insert photos from your library into notes."
+        NSPhotoLibraryAddUsageDescription: "AsNotes can save exported pages to your photo library."
+        NSCameraUsageDescription: "AsNotes uses the camera to insert photos into your notes."
+        UIFileSharingEnabled: YES
+        LSSupportsOpeningDocumentsInPlace: YES
+        UIBackgroundModes:
+          - audio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.livebyunix.AsNotes
+        PRODUCT_NAME: AsNotes
+        GENERATE_INFOPLIST_FILE: NO
+      configs:
+        Debug:
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+    dependencies:
+      - target: AsNotesTests
+        embed: false
+    entitlements:
+      path: AsNotes/AsNotes.entitlements
+      properties:
+        com.apple.developer.icloud-services:
+          - CloudKit
+        com.apple.developer.icloud-container-identifiers:
+          - iCloud.com.livebyunix.AsNotes
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
+        com.apple.security.application-groups: []
+
+  AsNotesTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: AsNotesTests
+    dependencies:
+      - target: AsNotes
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.livebyunix.AsNotesTests
+        GENERATE_INFOPLIST_FILE: YES
+        BUNDLE_LOADER: $(TEST_HOST)
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/AsNotes.app/AsNotes
+
+  AsNotesUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: AsNotesUITests
+    dependencies:
+      - target: AsNotes
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.livebyunix.AsNotesUITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: AsNotes
+
+schemes:
+  AsNotes:
+    build:
+      targets:
+        AsNotes: all
+        AsNotesTests: [test]
+        AsNotesUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - AsNotesTests
+        - AsNotesUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

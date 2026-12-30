@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AsNotes — Notes, beautifully handwritten</title>
+  <meta name="description" content="AsNotes is a native iPadOS note-taking app with Apple Pencil handwriting, rich text, PDF annotation, infinite canvas, audio recording, and iCloud sync. Open source.">
+  <meta property="og:title" content="AsNotes — Notes, beautifully handwritten">
+  <meta property="og:description" content="A native iPad notebook for Apple Pencil handwriting, typed notes, PDF annotation and infinite canvas.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://live-by-unix.github.io/asnotes/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="6" fill="#5B8DEF"/><path d="M8 19l4-8 3 5 2-3 3 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>AsNotes</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="https://github.com/live-by-unix/AsNotes">GitHub</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Native iPadOS · Open Source</p>
+        <h1>Notes, beautifully<br>handwritten.</h1>
+        <p class="lede">AsNotes is a premium digital notebook for iPad. Write with Apple Pencil, type rich text, annotate PDFs, sketch on an infinite canvas, and sync everything through iCloud.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="https://github.com/live-by-unix/AsNotes">View on GitHub</a>
+          <a class="btn btn-ghost btn-lg" href="#demo">Try the live demo</a>
+        </div>
+        <p class="hero-note">BSD-3-Clause · Built with SwiftUI &amp; PencilKit · iPadOS 18+</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="device">
+          <div class="device-screen">
+            <div class="mock-page ruled">
+              <svg viewBox="0 0 300 400" preserveAspectRatio="none">
+                <path d="M40 90 C 80 60, 120 110, 160 80 S 240 90, 270 70" stroke="#1C1C1E" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <path d="M50 160 q 30 -18 60 0 t 60 0 t 60 0 t 60 0" stroke="#5B8DEF" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M60 240 l 40 20 l 30 -30 l 50 40" stroke="#FF9F0A" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="section-inner">
+        <h2>Everything a notebook should be</h2>
+        <p class="section-sub">Native performance, thoughtful design, and real ink.</p>
+        <div class="feature-grid">
+          <article class="card">
+            <div class="card-icon">✎</div>
+            <h3>Natural handwriting</h3>
+            <p>PencilKit-powered canvas with pressure sensitivity, palm rejection, undo/redo, lasso selection, and five ink types — ballpoint, pencil, marker highlighter, fountain pen, and eraser.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📝</div>
+            <h3>Rich typed notes</h3>
+            <p>Bold, italic, underline, lists, fonts and colors — mixed freely with handwriting on the same page.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🗂️</div>
+            <h3>Organized library</h3>
+            <p>Folders, favorites, cover colors, grid or list views, multi-select, and instant search across titles, typed text, and handwriting OCR.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">∞</div>
+            <h3>Infinite canvas</h3>
+            <p>A tiled, zoomable workspace for diagrams and brainstorming that stays fast no matter how much you draw.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📄</div>
+            <h3>PDF annotation</h3>
+            <p>Import PDFs, write directly over pages, and export annotated documents — without rasterizing your files.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎙️</div>
+            <h3>Audio notes</h3>
+            <p>Record lectures or meetings alongside your notes. Playback with seek, pause, and resume — stored per notebook.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">☁️</div>
+            <h3>iCloud sync</h3>
+            <p>Optional CloudKit synchronization keeps notebooks, folders, pages, and attachments in sync across your iPads.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔒</div>
+            <h3>Private by design</h3>
+            <p>Everything lives on your device by default. OCR runs on-device with Vision. No accounts, no tracking, no ads.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pencil" class="section section-alt">
+      <div class="section-inner split">
+        <div>
+          <h2>Made for Apple Pencil</h2>
+          <p>Low-latency ink, pressure-sensitive strokes, hover preview where supported, and double-tap tool switching handled by PencilKit. Palm rejection is automatic — rest your hand and write naturally.</p>
+          <ul class="tick-list">
+            <li>Ballpoint, pencil, marker, and fountain pen inks</li>
+            <li>Pressure &amp; tilt aware strokes</li>
+            <li>Lasso select, move, and delete handwriting</li>
+            <li>Custom ink colors, widths, and opacity</li>
+          </ul>
+        </div>
+        <div class="pen-visual" aria-hidden="true">
+          <div class="pencil"><div class="pencil-tip"></div><div class="pencil-body"></div></div>
+          <svg class="ink-swash" viewBox="0 0 300 120"><path d="M10 80 C 60 20, 110 100, 160 50 S 250 30, 290 70" stroke="#1C1C1E" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section">
+      <div class="section-inner">
+        <h2>Try it right now</h2>
+        <p class="section-sub">A working browser demo of the AsNotes experience. Draw, erase, add pages, switch paper — everything persists in your browser.</p>
+        <div class="demo-frame" id="demo-app">
+          <div class="demo-library" id="demo-library">
+            <div class="demo-lib-header">
+              <strong>My Notebooks</strong>
+              <button class="btn btn-small" id="demo-new-notebook">+ New</button>
+            </div>
+            <ul class="demo-list" id="demo-list"></ul>
+          </div>
+          <div class="demo-editor">
+            <div class="demo-page-wrap">
+              <canvas id="demo-canvas" width="794" height="1123"></canvas>
+            </div>
+            <div class="demo-toolbar" id="demo-toolbar">
+              <button data-tool="pen" class="active" title="Pen">✎</button>
+              <button data-tool="pencil" title="Pencil">🖊</button>
+              <button data-tool="highlighter" title="Highlighter">🖍</button>
+              <button data-tool="eraser" title="Eraser">⌫</button>
+              <span class="demo-sep"></span>
+              <input type="color" id="demo-color" value="#1c1c1e" title="Ink color" aria-label="Ink color">
+              <input type="range" id="demo-width" min="1" max="24" value="3" title="Stroke width" aria-label="Stroke width">
+              <span class="demo-sep"></span>
+              <select id="demo-paper" aria-label="Paper">
+                <option value="blank">Blank</option>
+                <option value="ruled">Ruled</option>
+                <option value="grid">Grid</option>
+                <option value="dotted">Dotted</option>
+              </select>
+              <button data-tool="text" title="Text">T</button>
+              <span class="demo-sep"></span>
+              <button id="demo-prev" title="Previous page">‹</button>
+              <span id="demo-pageinfo">1/1</span>
+              <button id="demo-next" title="Next page">›</button>
+              <button id="demo-add-page" title="Add page">＋ Page</button>
+              <button id="demo-undo" title="Undo">↶</button>
+              <button id="demo-redo" title="Redo">↷</button>
+              <button id="demo-export" title="Export PNG">⤓ PNG</button>
+            </div>
+          </div>
+        </div>
+        <p class="demo-note">Browser demo limitations: no Apple Pencil pressure/tilt, no OCR, no PDF annotation, no iCloud. The native app uses PencilKit, Vision, PDFKit, CloudKit and SwiftData.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="section section-alt">
+      <div class="section-inner">
+        <h2>Privacy first</h2>
+        <div class="privacy-grid">
+          <div><h3>On-device by default</h3><p>Notes are stored locally with SwiftData. Handwriting OCR uses Apple's Vision framework on-device.</p></div>
+          <div><h3>No accounts</h3><p>No sign-up, no analytics, no advertising SDKs. Your notes are yours.</p></div>
+          <div><h3>Optional iCloud</h3><p>Sync is opt-in via your own iCloud account and CloudKit private database.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="section-inner faq-inner">
+        <h2>FAQ</h2>
+        <details><summary>Is AsNotes free?</summary><p>Yes — AsNotes is open source under the BSD-3-Clause license. You can build it yourself or use the source to learn.</p></details>
+        <details><summary>Does it work on iPhone?</summary><p>AsNotes is designed iPad-first (iPadOS 18+). The interface adapts, but the experience is optimized for iPad and Apple Pencil.</p></details>
+        <details><summary>How does iCloud sync work?</summary><p>SwiftData + CloudKit private database. Enable it in Settings; sync requires a signed build with the iCloud entitlement (see docs/ICLOUD.md).</p></details>
+        <details><summary>Can I annotate PDFs?</summary><p>Yes. Import a PDF from Files, navigate pages, and draw or type over them. Export produces an annotated PDF.</p></details>
+        <details><summary>Where is my data stored?</summary><p>On-device in the app's container. Large assets (images, audio, PDFs) live in the file system; metadata in SwiftData.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>AsNotes</strong>
+        <p>Open-source iPad notes. BSD-3-Clause.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://github.com/live-by-unix/AsNotes">GitHub</a>
+        <a href="#demo">Demo</a>
+        <a href="#privacy">Privacy</a>
+        <a href="https://github.com/live-by-unix/AsNotes/blob/main/CHANGELOG.md">Changelog</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/demo.js" defer></script>
+</body>
+</html>

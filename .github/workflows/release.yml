@@ -1,0 +1,18 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  archive:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive
+        run: |
+          xcodebuild -project AsNotes.xcodeproj -scheme AsNotes             -configuration Release             -archivePath build/AsNotes.xcarchive             DEVELOPMENT_TEAM=${{ secrets.DEVELOPMENT_TEAM }}             archive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AsNotes-archive
+          path: build/AsNotes.xcarchive
