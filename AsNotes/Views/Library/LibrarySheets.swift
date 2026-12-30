@@ -62,7 +62,7 @@ struct MoveNotebookSheet: View {
                     onMove(nil)
                     dismiss()
                 }
-                ForEach(folders) { folder in
+                ForEach(folders, id: \.id) { folder in
                     Button(folder.name) {
                         onMove(folder)
                         dismiss()

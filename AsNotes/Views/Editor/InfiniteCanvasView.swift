@@ -262,7 +262,12 @@ struct InfiniteCanvasRepresentable: UIViewRepresentable {
                 for ty in minTY...maxTY where Self.range.contains(tx) && Self.range.contains(ty) {
                     let key = InfiniteCanvasState.tileKey(x: tx, y: ty)
                     needed.insert(key)
-                    if tileViews[key] == nil {
+                    if let existing = tileViews[key] {
+                        // Refresh in case the store loaded after the tile was created.
+                        if let drawing = parent.state.drawing(forTileX: tx, y: ty) {
+                            existing.drawing = drawing
+                        }
+                    } else {
                         tileViews[key] = makeTile(x: tx, y: ty, in: contentView)
                     }
                 }

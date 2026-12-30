@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 
 /// A paper template that can be rendered behind page content and in exports.
-struct PaperTemplate: Identifiable, Hashable {
+struct PaperTemplate: Identifiable {
     let id: String
     let name: String
     let backgroundColor: Color

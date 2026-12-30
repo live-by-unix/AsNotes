@@ -27,6 +27,7 @@ struct NotebookEditorView: View {
     @State private var showPDFImporter = false
     @State private var showImageImporter = false
     @State private var showImageSourceDialog = false
+    @State private var showPhotoPicker = false
     @State private var photoPickerItem: PhotosPickerItem?
     @State private var showShapeMenu = false
     @State private var selectedPageIndex = 0
@@ -104,10 +105,11 @@ struct NotebookEditorView: View {
             Task { await importPhoto(item) }
         }
         .confirmationDialog("Insert Image", isPresented: $showImageSourceDialog) {
-            PhotosPicker("Photo Library", selection: $photoPickerItem, matching: .images)
+            Button("Photo Library") { showPhotoPicker = true }
             Button("From Files") { showImageImporter = true }
             Button("Cancel", role: .cancel) {}
         }
+        .photosPicker(isPresented: $showPhotoPicker, selection: $photoPickerItem, matching: .images)
         .confirmationDialog("Insert Shape", isPresented: $showShapeMenu) {
             ForEach(ShapeKind.allCases) { shape in
                 Button(shape.title) { insertShape(shape) }

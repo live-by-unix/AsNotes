@@ -67,7 +67,7 @@ struct NotebookBrowserView: View {
                 columns: [GridItem(.adaptive(minimum: 200, maximum: 280), spacing: Spacing.lg)],
                 spacing: Spacing.lg
             ) {
-                ForEach(filtered) { notebook in
+                ForEach(filtered, id: \.id) { notebook in
                     NotebookCardView(
                         notebook: notebook,
                         isSelected: viewModel.selectedNotebookIDs.contains(notebook.id),
@@ -82,7 +82,7 @@ struct NotebookBrowserView: View {
 
     private var list: some View {
         List {
-            ForEach(filtered) { notebook in
+            ForEach(filtered, id: \.id) { notebook in
                 NotebookListRow(notebook: notebook, isSelected: viewModel.selectedNotebookIDs.contains(notebook.id))
                     .contentShape(Rectangle())
                     .contextMenu { contextMenu(for: notebook) }
@@ -114,7 +114,7 @@ struct NotebookBrowserView: View {
         }
         Menu {
             Button("No Folder") { viewModel.moveNotebook(notebook, to: nil, context: context) }
-            ForEach(allFolders) { folder in
+            ForEach(allFolders, id: \.id) { folder in
                 Button(folder.name) { viewModel.moveNotebook(notebook, to: folder, context: context) }
             }
         } label: { Label("Move to Folder", systemImage: "folder") }

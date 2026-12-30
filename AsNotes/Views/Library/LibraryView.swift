@@ -99,9 +99,14 @@ struct LibraryView: View {
                 }
             }
         }
-        .sheet(item: $notebookToMove) { notebook in
-            MoveNotebookSheet(notebook: notebook) { folder in
-                viewModel.moveNotebook(notebook, to: folder, context: context)
+        .sheet(isPresented: Binding(
+            get: { notebookToMove != nil },
+            set: { if !$0 { notebookToMove = nil } }
+        )) {
+            if let notebook = notebookToMove {
+                MoveNotebookSheet(notebook: notebook) { folder in
+                    viewModel.moveNotebook(notebook, to: folder, context: context)
+                }
             }
         }
     }
@@ -182,7 +187,7 @@ private struct FolderSidebarView: View {
             }
 
             Section("Folders") {
-                ForEach(folders) { folder in
+                ForEach(folders, id: \.id) { folder in
                     HStack {
                         sidebarButton(folder.name, icon: "folder",
                                       isSelected: !viewModel.showingFavorites && viewModel.selectedFolder?.id == folder.id) {
