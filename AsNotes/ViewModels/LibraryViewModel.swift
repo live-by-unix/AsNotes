@@ -29,19 +29,17 @@ final class LibraryViewModel: ObservableObject {
 
     func notebooks(in context: ModelContext) -> [Notebook] {
         let descriptor = FetchDescriptor<Notebook>(
-            predicate: #Predicate { $0.folder?.id == selectedFolder?.id },
             sortBy: [SortDescriptor(\.modifiedAt, order: .reverse)]
         )
-        let all = (try? context.fetch(descriptor)) ?? []
+        let all = ((try? context.fetch(descriptor)) ?? [])
+            .filter { $0.folder?.id == selectedFolder?.id }
         return sort(all)
     }
 
     func subfolders(in context: ModelContext) -> [Folder] {
-        let descriptor = FetchDescriptor<Folder>(
-            predicate: #Predicate { $0.parentFolder?.id == selectedFolder?.id },
-            sortBy: [SortDescriptor(\.name)]
-        )
-        return (try? context.fetch(descriptor)) ?? []
+        let descriptor = FetchDescriptor<Folder>(sortBy: [SortDescriptor(\.name)])
+        return ((try? context.fetch(descriptor)) ?? [])
+            .filter { $0.parentFolder?.id == selectedFolder?.id }
     }
 
     func favoriteNotebooks(in context: ModelContext) -> [Notebook] {
@@ -128,6 +126,7 @@ final class LibraryViewModel: ObservableObject {
         copy.templateID = notebook.templateID
         copy.isFavorite = false
         context.insert(copy)
+        var pageCopies: [Page] = []
         for page in notebook.orderedPages {
             let pageCopy = Page(index: page.index, notebook: copy, templateID: page.templateID)
             pageCopy.drawingData = page.drawingData
@@ -136,9 +135,9 @@ final class LibraryViewModel: ObservableObject {
             pageCopy.pdfFileName = page.pdfFileName
             pageCopy.pdfPageIndex = page.pdfPageIndex
             context.insert(pageCopy)
+            pageCopies.append(pageCopy)
         }
-        let descriptor = FetchDescriptor<Page>(predicate: #Predicate { $0.notebook?.id == copy.id })
-        copy.pages = (try? context.fetch(descriptor))?.sorted { $0.index < $1.index }
+        copy.pages = pageCopies.sorted { $0.index < $1.index }
         try? context.save()
     }
 
