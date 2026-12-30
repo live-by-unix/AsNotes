@@ -1,4 +1,5 @@
 import Foundation
+import SwiftUI
 import PencilKit
 import UIKit
 
@@ -33,7 +34,7 @@ enum ShapeRenderer {
                 location: point,
                 timeOffset: time,
                 size: CGSize(width: style.width, height: style.width),
-                opacity: Float(style.opacity),
+                opacity: style.opacity,
                 force: 1.0,
                 azimuth: 0,
                 altitude: .pi / 2

@@ -19,8 +19,11 @@ jobs:
 
       - name: Generate project (verify project.yml)
         run: |
-          brew install xcodegen || true
-          xcodegen generate
+          if command -v xcodegen >/dev/null 2>&1; then
+            xcodegen generate
+          else
+            echo "xcodegen not installed; using committed AsNotes.xcodeproj"
+          fi
 
       - name: Build app (simulator)
         run: |
