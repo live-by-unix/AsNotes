@@ -71,13 +71,6 @@
 			remoteGlobalIDString = 748F7BA0821DD934937395C8;
 			remoteInfo = AsNotes;
 		};
-		6FF7F8A11DB5921045A18D3F /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F32531B3DC2749DB04D64EF6 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 86286FEB68B57418EFC76284;
-			remoteInfo = AsNotesTests;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
@@ -373,7 +366,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				AAE7C34CEF9C7C910CA61068 /* PBXTargetDependency */,
 			);
 			name = AsNotes;
 			packageProductDependencies = (
@@ -549,11 +541,6 @@
 			isa = PBXTargetDependency;
 			target = 748F7BA0821DD934937395C8 /* AsNotes */;
 			targetProxy = 53AD380FFDE1234FA2E1F7BA /* PBXContainerItemProxy */;
-		};
-		AAE7C34CEF9C7C910CA61068 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 86286FEB68B57418EFC76284 /* AsNotesTests */;
-			targetProxy = 6FF7F8A11DB5921045A18D3F /* PBXContainerItemProxy */;
 		};
 		DD93D64A9103399DEE1960ED /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;

@@ -68,9 +68,6 @@ targets:
           SWIFT_OPTIMIZATION_LEVEL: "-Onone"
         Release:
           SWIFT_OPTIMIZATION_LEVEL: "-O"
-    dependencies:
-      - target: AsNotesTests
-        embed: false
     entitlements:
       path: AsNotes/AsNotes.entitlements
       properties:
