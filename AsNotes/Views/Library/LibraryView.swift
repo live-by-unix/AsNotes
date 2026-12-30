@@ -30,16 +30,6 @@ struct LibraryView: View {
                 }
             )
             .navigationTitle("AsNotes")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button {
-                        showSettings = true
-                    } label: {
-                        Image(systemName: "gearshape")
-                    }
-                    .accessibilityLabel("Settings")
-                }
-            }
         } detail: {
             NotebookBrowserView(
                 viewModel: viewModel,
@@ -158,6 +148,13 @@ struct LibraryView: View {
                     Image(systemName: "plus")
                 }
                 .accessibilityLabel("New notebook")
+
+                Button {
+                    showSettings = true
+                } label: {
+                    Image(systemName: "gearshape")
+                }
+                .accessibilityLabel("Settings")
             }
         }
     }
